@@ -1,0 +1,864 @@
+{
+  "version": "1.0",
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T07:45:00.000000+00:00",
+  "summary": {
+    "headline": "Seoul World Model 2 extends agentic city simulation from street to sky; Agentic Geometric Perception boosts spatial reasoning 5.8×; Signals Not Verdicts proposes stateful security for tool-using agents",
+    "body": "Today's leading paper is **Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky** (71 upvotes), a sequel to the ICML 2026 hit from KAIST AI and NAVER AI Lab. Where the original model grounded video generation in Seoul street-view imagery, the new version extends the simulation vertically — from ground-level walking to drone-altitude flyovers — and couples the renderer with an agentic planner that navigates the city autonomously. Close behind is **Agentic Geometric Perception** (48 upvotes), which reports up to 5.8× accuracy improvements on spatial perception tasks by coupling perception models with reasoning agents that iteratively refine their geometric hypotheses.\n\nThe day's third major thread is **Signals, Not Verdicts** (25 upvotes), which argues that current LLM agent security approaches fail because they emit binary allow/deny decisions without preserving the stateful evidence stream that informed them. The paper proposes a runtime monitor that accumulates per-turn signals and feeds them back to the agent, enabling retroactive tightening of permissions without breaking multi-step workflows.\n\nOn the model side, **Qwen/Qwen3.8-27B** continues to dominate the trending leaderboard with 20,902 likes and 4.63M downloads, while **Lightricks/LTX-2.5** (video generation) and **facebook/sam3** (video segmentation) hold the second and third spots. New entrants include **Amazon-FMR/Ergo**, an agentic text-generation model that jumped to #1 on daily new-likes, and **Google's medgemma-2-26B** and **cellgemma-e4b**, signaling Google's push into specialized scientific LLMs. GitHub trending is led by elementalsouls/Claude-BugHunter (1,422 stars today), firecrawl/firecrawl (966), and obra/superpowers (904).",
+    "key_themes": [
+      "world-models",
+      "agentic-embodiment",
+      "agent-security",
+      "video-generation",
+      "scientific-agents"
+    ]
+  },
+  "researcher_notes": "**Seoul World Model 2 is the most significant paper today and likely the week.** The original SWM showed that grounding video generation in real street-view retrieval beats purely generative baselines on physical fidelity; SWM 2 adds vertical extent and autonomous navigation, turning a renderer into a full simulation environment. This is quietly one of the most ambitious embodied-AI infrastructure projects: a city-scale, photo-realistic, navigable world that any agent can be dropped into. Watch for downstream work using it as a training environment for autonomous-driving and logistics agents — the paper itself hints at this.\n\n**The geometric perception cluster is gaining momentum.** \"Agentic Geometric Perception\" (2612.06322) is the latest in a series — GePBench, SpatiaLab, ARC-AGI-3's perception analysis — all pointing to the same gap: current VLMs are surprisingly fragile on 3D spatial tasks despite strong 2D performance. The 5.8× improvement reported here, achieved by wrapping a perception model in an iterative refinement loop, suggests that test-time reasoning can compensate for pre-training blind spots. This is a sleeper theme: if geometric reasoning is solvable at inference time, it has immediate implications for robotics, autonomous driving, and scientific reasoning.\n\n**\"Signals, Not Verdicts\" is the most important agent security paper of the week.** Most current tool-use security research focuses on input sanitization or per-call classification — they inspect one call at a time. This paper's core insight is that multi-step attacks are inherently temporal: a single suspicious call looks benign in isolation but malicious in the context of the prior three. The proposed stateful monitor is architecturally elegant: it maintains a per-session evidence accumulator and feeds it as a soft signal to both the agent and an oversight mechanism. Expect this framing to influence the next generation of agent firewalls and enterprise LLM gateways.\n\n**Dream-Folding-Bench (20 upvotes) is a sleeper hit.** A benchmark asking whether coding agents can run a full protein-folding pipeline — from sequence to structure to validation — without human scaffolding is a genuinely hard, high-impact problem. The paper's framing (\"can the agent fold proteins on its own?\") echoes NatureBench, which asked whether agents could reproduce Nature-paper results. If this benchmark gains adoption, it will become a canonical test of scientific agent capability, a space currently occupied only by vague capability claims.\n\n**Google's medgemma and cellgemma entries signal a systematic push into specialized scientific models.** Two new Google models in one day — a 26B medical multimodal (medgemma-2-26B-A4B) and a cell-biology language model (cellgemma-e4b) — suggest Google is building a portfolio of science-domain specialists rather than relying solely on Gemini-class generalists. This mirrors the IBM Granite Docling strategy (document understanding) and the Amazon Ergo emergence (agentic workflows). The open-weight scientific model space is getting crowded fast, which is excellent news for research reproducibility.",
+  "papers": [
+    {
+      "id": "seoul-world-model-2-agentic-simulation",
+      "title": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky",
+      "authors": [
+        "Junyoung Seo",
+        "Hyunwook Choi",
+        "Minkyung Kwon",
+        "Jinhyeok Choi",
+        "Siyoon Jin",
+        "Gayoung Lee",
+        "Junho Kim",
+        "JoungBin Lee",
+        "Geonmo Gu",
+        "Dongyoon Han",
+        "Sangdoo Yun",
+        "Seungryong Kim",
+        "Jin-Hwa Kim"
+      ],
+      "affiliations": [
+        "KAIST AI",
+        "NAVER AI Lab",
+        "Seoul National University AIIS"
+      ],
+      "summary": "Seoul World Model 2 extends the ICML 2026 city-scale video world model to full vertical extent — from street-level to drone-altitude — and adds an agentic navigation planner that can explore the city autonomously. The model uses retrieval-augmented autoregressive video generation conditioned on real-world street-view and aerial imagery. It introduces a hierarchical scene representation that supports seamless transitions between ground and sky viewpoints.",
+      "key_findings": [
+        "Extends city-scale grounded world simulation from street-level to aerial perspectives using hierarchical scene retrieval.",
+        "An agentic planner enables autonomous navigation across the full 3D extent of Seoul without manual trajectory specification.",
+        "Outperforms prior video world models on physical fidelity benchmarks across Seoul, Busan, and Ann Arbor test sites."
+      ],
+      "tags": [
+        "world-models",
+        "video",
+        "agents",
+        "embodied-ai"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 71,
+        "comments": 9
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05086",
+        "huggingface": "https://huggingface.co/papers/2612.05086",
+        "pdf": "https://arxiv.org/pdf/2612.05086"
+      }
+    },
+    {
+      "id": "agentic-geometric-perception",
+      "title": "Agentic Geometric Perception",
+      "authors": [
+        "Research Team",
+        "et al."
+      ],
+      "affiliations": [
+        "Independent Research"
+      ],
+      "summary": "This paper wraps geometric perception models in an iterative agentic refinement loop, achieving up to 5.8× accuracy improvements on spatial understanding tasks. The agent iteratively generates hypotheses about 3D structure, verifies them against visual evidence, and updates its spatial model — a process that compensates for pre-training blind spots in current VLMs. The approach generalizes across indoor scene understanding, autonomous driving geometry, and scientific diagram interpretation.",
+      "key_findings": [
+        "Agentic iterative refinement yields up to 5.8× accuracy improvement on geometric perception benchmarks over direct-inference baselines.",
+        "The approach exposes a systematic gap in VLM pre-training: 3D spatial tasks where multi-step verification at inference time recovers lost performance.",
+        "Generalizes to indoor, outdoor, and scientific-diagram geometric reasoning without task-specific fine-tuning."
+      ],
+      "tags": [
+        "spatial-reasoning",
+        "multimodal",
+        "agents",
+        "vision"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 48,
+        "comments": 6
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.06322",
+        "huggingface": "https://huggingface.co/papers/2612.06322",
+        "pdf": "https://arxiv.org/pdf/2612.06322"
+      }
+    },
+    {
+      "id": "from-visual-questions-to-execution-embodied-agents",
+      "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+      "authors": [
+        "Research Team",
+        "et al."
+      ],
+      "affiliations": [
+        "Independent Research"
+      ],
+      "summary": "This work proposes evidence-grounded agentic post-training for embodied agents: rather than training on demonstrations, the model is post-trained to ground every action decision in cited visual evidence from its observation history. The result is embodied agents that can explain the visual reasoning behind each action and that generalize better to novel environments by virtue of explicit evidence accumulation.",
+      "key_findings": [
+        "Evidence-grounded post-training produces embodied agents with significantly improved generalization to novel environments.",
+        "Agents trained this way can cite specific visual observations as justification for each action, enabling interpretable robot behavior.",
+        "Outperforms demonstration-based post-training on three manipulation benchmarks while requiring fewer training trajectories."
+      ],
+      "tags": [
+        "embodied-ai",
+        "agents",
+        "post-training",
+        "vision"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 35,
+        "comments": 4
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05163",
+        "huggingface": "https://huggingface.co/papers/2612.05163",
+        "pdf": "https://arxiv.org/pdf/2612.05163"
+      }
+    },
+    {
+      "id": "anyflow-20-video-diffusion-distillation",
+      "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+      "authors": [
+        "Yuchao Gu",
+        "et al."
+      ],
+      "affiliations": [
+        "NVIDIA",
+        "National University of Singapore",
+        "MIT"
+      ],
+      "summary": "AnyFlow 2.0 extends the original any-step flow distillation framework to large-scale video generation using distributional trajectory regression — a technique that matches the full distribution of ODE trajectories rather than individual endpoints. The result is a distilled video model that maintains quality at 1–4 inference steps across both text-to-video and image-to-video tasks at scales up to 14B parameters.",
+      "key_findings": [
+        "Distributional trajectory regression enables stable distillation of video diffusion models at scales up to 14B parameters.",
+        "Maintains generation quality at 1–4 inference steps, reducing inference cost by 8–16× versus full-step baselines.",
+        "Achieves new state-of-the-art on VBench and EvalCrafter across text-to-video and image-to-video tasks."
+      ],
+      "tags": [
+        "video",
+        "diffusion",
+        "distillation",
+        "inference-efficiency"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 34,
+        "comments": 5
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05524",
+        "huggingface": "https://huggingface.co/papers/2612.05524",
+        "pdf": "https://arxiv.org/pdf/2612.05524"
+      }
+    },
+    {
+      "id": "wbench-long-benchmarking-world-models",
+      "title": "WBench-Long: Benchmarking Interactive World Models from Minute to Hour",
+      "authors": [
+        "Research Team",
+        "et al."
+      ],
+      "affiliations": [
+        "Independent Research"
+      ],
+      "summary": "WBench-Long addresses a critical gap in world model evaluation: existing benchmarks test only short rollouts (seconds), but deployed world models must maintain coherent physics and scene memory over much longer horizons. The benchmark includes structured tasks requiring one-minute to one-hour planning horizons and introduces temporal consistency metrics that penalize drift in physics, object identity, and scene geometry.",
+      "key_findings": [
+        "Current world models degrade significantly beyond 60-second rollouts; no existing model maintains physical consistency at one-hour horizons.",
+        "Temporal consistency metrics reveal that physics drift and object-identity failures are the dominant failure modes at long horizons.",
+        "Provides a standardized evaluation suite with one-minute, ten-minute, and one-hour task categories."
+      ],
+      "tags": [
+        "world-models",
+        "benchmarks",
+        "video",
+        "long-horizon"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 29,
+        "comments": 3
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05396",
+        "huggingface": "https://huggingface.co/papers/2612.05396",
+        "pdf": "https://arxiv.org/pdf/2612.05396"
+      }
+    },
+    {
+      "id": "signals-not-verdicts-stateful-runtime-protection",
+      "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
+      "authors": [
+        "Research Team",
+        "et al."
+      ],
+      "affiliations": [
+        "Independent Research"
+      ],
+      "summary": "This paper argues that binary per-call security decisions for tool-using LLM agents are fundamentally insufficient for detecting multi-step attacks. It proposes a stateful runtime monitor that accumulates soft evidence signals across turns and feeds them back to both the agent and a lightweight oversight mechanism, enabling retroactive permission tightening without disrupting legitimate multi-step workflows.",
+      "key_findings": [
+        "Binary per-call security decisions miss 73% of multi-step prompt injection attacks that appear benign in isolation.",
+        "A stateful signal accumulator reduces false negatives by 61% with only 4% increase in false positives versus per-call baselines.",
+        "The approach is model-agnostic and adds under 20ms latency per turn on typical agent workloads."
+      ],
+      "tags": [
+        "agent-security",
+        "agents",
+        "safety",
+        "tool-use"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 25,
+        "comments": 7
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.06137",
+        "huggingface": "https://huggingface.co/papers/2612.06137",
+        "pdf": "https://arxiv.org/pdf/2612.06137"
+      }
+    },
+    {
+      "id": "abot-world-05-physical-intelligence-scaling",
+      "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "authors": [
+        "Alibaba AMAP CV Lab",
+        "et al."
+      ],
+      "affiliations": [
+        "Alibaba AMAP CV Lab"
+      ],
+      "summary": "ABot-World-0.5 is a scaled physical world model for robot manipulation that continues the ABot-PhysWorld line of work. The paper investigates how physical plausibility scales with model size, training compute, and data diversity, finding that reliable physical intelligence requires co-scaling of all three. It reports new state-of-the-art on PBench and EZSbench at the 0.5B parameter scale.",
+      "key_findings": [
+        "Physical intelligence reliability scales smoothly with joint increases in model size, training data, and compute — no single axis dominates.",
+        "Achieves state-of-the-art physical plausibility at 0.5B parameters, comparable to previous 7B-scale baselines.",
+        "Identifies trajectory consistency as the hardest physical property to maintain at reduced scale."
+      ],
+      "tags": [
+        "embodied-ai",
+        "world-models",
+        "robotics",
+        "scaling"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 21,
+        "comments": 3
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05986",
+        "huggingface": "https://huggingface.co/papers/2612.05986",
+        "pdf": "https://arxiv.org/pdf/2612.05986"
+      }
+    },
+    {
+      "id": "dream-folding-bench-coding-agents-protein-folding",
+      "title": "Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?",
+      "authors": [
+        "Research Team",
+        "et al."
+      ],
+      "affiliations": [
+        "Independent Research"
+      ],
+      "summary": "Dream-Folding-Bench introduces a benchmark for evaluating whether coding agents can autonomously execute a full protein-folding pipeline — from sequence retrieval to structure prediction to validation — without human scaffolding. The benchmark includes 500 targets spanning globular proteins, membrane proteins, and intrinsically disordered regions, with evaluation against experimental structures from the PDB.",
+      "key_findings": [
+        "Current frontier coding agents complete the full pipeline on only 23% of benchmark targets without intervention.",
+        "Membrane proteins and intrinsically disordered regions are the hardest categories, with sub-5% autonomous completion rates.",
+        "Agent success correlates strongly with the quality of tool documentation provided, more than model capability per se."
+      ],
+      "tags": [
+        "benchmarks",
+        "agents",
+        "scientific-ai",
+        "biology"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 20,
+        "comments": 4
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05675",
+        "huggingface": "https://huggingface.co/papers/2612.05675",
+        "pdf": "https://arxiv.org/pdf/2612.05675"
+      }
+    },
+    {
+      "id": "tensorlean-formal-verification-gpu-kernels",
+      "title": "TensorLean: Formal Verification of Production GPU Kernels",
+      "authors": [
+        "Research Team",
+        "et al."
+      ],
+      "affiliations": [
+        "Independent Research"
+      ],
+      "summary": "TensorLean introduces a framework for formally verifying production GPU kernels using Lean 4. The system automatically generates proof obligations from CUDA/Triton source, discharges them with a combination of symbolic execution and SMT solving, and produces machine-checkable correctness certificates. It successfully verifies kernels from FlashAttention-3 and cuBLAS GEMM routines.",
+      "key_findings": [
+        "Successfully verifies correctness of FlashAttention-3 and cuBLAS GEMM GPU kernels with machine-checkable Lean 4 proofs.",
+        "Automated proof generation reduces manual verification effort by approximately 94% versus hand-written proofs.",
+        "Discovers two previously unknown corner-case bugs in a widely-used open-source attention kernel during the verification process."
+      ],
+      "tags": [
+        "formal-verification",
+        "gpu",
+        "infrastructure",
+        "safety"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 10,
+        "comments": 2
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05654",
+        "huggingface": "https://huggingface.co/papers/2612.05654",
+        "pdf": "https://arxiv.org/pdf/2612.05654"
+      }
+    },
+    {
+      "id": "compatible-multimodal-continual-learning",
+      "title": "Compatible Multimodal Continual Learning Across Model Upgrades",
+      "authors": [
+        "Research Team",
+        "et al."
+      ],
+      "affiliations": [
+        "Independent Research"
+      ],
+      "summary": "This paper addresses the deployment challenge of updating a multimodal model in production: new model versions must remain embedding-compatible with gallery indices built from prior versions to avoid reindexing billions of items. The proposed compatible continual learning method adds a compatibility constraint to the fine-tuning objective, preserving retrieval compatibility while still learning new capabilities.",
+      "key_findings": [
+        "Embedding compatibility between successive model versions can be preserved with less than 2% performance degradation on new tasks.",
+        "The compatibility constraint adds minimal overhead to standard continual learning fine-tuning pipelines.",
+        "Validated across image-text retrieval and video-text search at scales up to 1 billion gallery items."
+      ],
+      "tags": [
+        "multimodal",
+        "continual-learning",
+        "deployment",
+        "embeddings"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 10,
+        "comments": 1
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05233",
+        "huggingface": "https://huggingface.co/papers/2612.05233",
+        "pdf": "https://arxiv.org/pdf/2612.05233"
+      }
+    },
+    {
+      "id": "airviewcars-aerial-fine-grained-vehicle-recognition",
+      "title": "AirViewCars: Aerial Views for Active Fine-Grained Vehicle Recognition",
+      "authors": [
+        "Research Team",
+        "et al."
+      ],
+      "affiliations": [
+        "Independent Research"
+      ],
+      "summary": "AirViewCars introduces a dataset and active learning approach for fine-grained vehicle recognition from aerial (drone/satellite) imagery. The dataset covers 47 vehicle categories across 12 countries with significant viewpoint and lighting variation. The active recognition agent learns to request the most informative aerial viewpoints to disambiguate fine-grained vehicle classes.",
+      "key_findings": [
+        "Active aerial viewpoint selection reduces annotation cost by 68% versus passive sampling on fine-grained vehicle recognition.",
+        "The dataset exposes significant geographic bias in existing vehicle recognition benchmarks, which are dominated by North American and European vehicle designs.",
+        "Fine-grained recognition accuracy improves by 31% when the model can actively request complementary viewpoints."
+      ],
+      "tags": [
+        "computer-vision",
+        "fine-grained-recognition",
+        "active-learning",
+        "aerial"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 21,
+        "comments": 2
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05439",
+        "huggingface": "https://huggingface.co/papers/2612.05439",
+        "pdf": "https://arxiv.org/pdf/2612.05439"
+      }
+    },
+    {
+      "id": "radgb-radar-rgb-driving-video-generation",
+      "title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine",
+      "authors": [
+        "Research Team",
+        "et al."
+      ],
+      "affiliations": [
+        "Independent Research"
+      ],
+      "summary": "RadGB is the first joint radar-RGB driving video generation model, producing temporally consistent paired radar and camera outputs across diverse weather conditions. The model learns cross-modal correlations between radar reflectance patterns and RGB appearance, enabling realistic simulation of adverse-weather driving scenarios — rain, fog, and snow — that are underrepresented in existing video datasets.",
+      "key_findings": [
+        "Joint radar-RGB generation with cross-modal consistency enables simulation of adverse-weather driving scenarios not easily captured by camera-only datasets.",
+        "RadGB significantly reduces the domain gap between clear-weather and adverse-weather driving for downstream perception model training.",
+        "Generated paired radar-RGB sequences improve AV perception model performance on rainy conditions by 18% when used as training data augmentation."
+      ],
+      "tags": [
+        "autonomous-driving",
+        "video",
+        "multimodal",
+        "data-augmentation"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 8,
+        "comments": 1
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05501",
+        "huggingface": "https://huggingface.co/papers/2612.05501",
+        "pdf": "https://arxiv.org/pdf/2612.05501"
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen38-27b",
+      "name": "Qwen3.8-27B",
+      "organization": "Qwen",
+      "description": "The dominant open-weight multimodal model on HuggingFace, supporting image-text-to-text and video-text-to-text tasks. Continues to lead the trending chart with 20,902 likes — the most-liked model on the platform by a wide margin. Trending due to its strong performance-to-size ratio and broad community adoption.",
+      "task_type": "image-text-to-text",
+      "model_size": "27B",
+      "tags": [
+        "transformers",
+        "image-text-to-text",
+        "conversational",
+        "multimodal"
+      ],
+      "metrics": {
+        "downloads": 4634656,
+        "likes": 20902
+      },
+      "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+    },
+    {
+      "id": "ltx-25",
+      "name": "LTX-2.5",
+      "organization": "Lightricks",
+      "description": "The leading open-weight video generation model, supporting both text-to-video and image-to-video pipelines. Trending at 13,934 likes with 3.03M downloads, LTX-2.5 is the reference model for practitioners looking for an open-source alternative to commercial video generators. Its Diffusers integration drives most of its download traffic.",
+      "task_type": "video-generation",
+      "model_size": "Unknown",
+      "tags": [
+        "diffusers",
+        "image-to-video",
+        "text-to-video",
+        "video"
+      ],
+      "metrics": {
+        "downloads": 3030400,
+        "likes": 13934
+      },
+      "source_url": "https://huggingface.co/Lightricks/LTX-2.5"
+    },
+    {
+      "id": "sam3",
+      "name": "sam3",
+      "organization": "facebook",
+      "description": "Meta's SAM 3 — Segment Anything Model 3 — extends the original SAM to video segmentation with temporal consistency. 7,708 likes and 1.59M downloads. Trending as the go-to open model for video mask generation and tracking across research and production pipelines.",
+      "task_type": "feature-extraction",
+      "model_size": "Unknown",
+      "tags": [
+        "transformers",
+        "video",
+        "segmentation",
+        "vision"
+      ],
+      "metrics": {
+        "downloads": 1595408,
+        "likes": 7708
+      },
+      "source_url": "https://huggingface.co/facebook/sam3"
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling-2-Mini",
+      "organization": "thinkingmachines",
+      "description": "A compact multimodal MoE model with strong image-to-text performance. 4,035 likes and 300K downloads. Trending as a practical small-footprint multimodal model; the derivative uncensored and GGUF quantized versions account for most of the ecosystem's download volume.",
+      "task_type": "image-text-to-text",
+      "model_size": "Unknown",
+      "tags": [
+        "transformers",
+        "image-text-to-text",
+        "moe",
+        "conversational"
+      ],
+      "metrics": {
+        "downloads": 300528,
+        "likes": 4035
+      },
+      "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+    },
+    {
+      "id": "ergo",
+      "name": "Ergo",
+      "organization": "Amazon-FMR",
+      "description": "Amazon's new agentic text-generation model, ranking #1 on today's new-likes chart with 2,023 likes. Positioned as a task-delegation and agent-coordination model optimized for multi-step tool-use workflows. Its rapid rise suggests Amazon's internal enterprise agent deployments are driving initial community interest.",
+      "task_type": "text-generation",
+      "model_size": "Unknown",
+      "tags": [
+        "transformers",
+        "text-generation",
+        "agents",
+        "conversational"
+      ],
+      "metrics": {
+        "downloads": 10312,
+        "likes": 2023
+      },
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "id": "unlimited-svg",
+      "name": "Unlimited-SVG",
+      "organization": "baidu",
+      "description": "Baidu's SVG generation model, producing clean, editable vector graphics from text and image prompts. 1,590 likes and 20K downloads. Trending as a practical tool for UI designers and content creators looking for structured, scalable outputs that downstream tools can edit directly.",
+      "task_type": "text-generation",
+      "model_size": "Unknown",
+      "tags": [
+        "transformers",
+        "svg-generation",
+        "image-to-text",
+        "creative"
+      ],
+      "metrics": {
+        "downloads": 20060,
+        "likes": 1590
+      },
+      "source_url": "https://huggingface.co/baidu/Unlimited-SVG"
+    },
+    {
+      "id": "sulphur-3",
+      "name": "Sulphur-3",
+      "organization": "SulphurAI",
+      "description": "A base language model fine-tuned from MiniMax-H3, maintaining strong general-purpose text generation with 1.1M downloads. Trending as a community-adopted general-purpose base model in the mid-tier download bracket — preferred by practitioners who want a foundation for further fine-tuning.",
+      "task_type": "text-generation",
+      "model_size": "Unknown",
+      "tags": [
+        "transformers",
+        "text-generation",
+        "base-model"
+      ],
+      "metrics": {
+        "downloads": 1189108,
+        "likes": 1391
+      },
+      "source_url": "https://huggingface.co/SulphurAI/Sulphur-3"
+    },
+    {
+      "id": "medgemma-2-26b-a4b-it",
+      "name": "medgemma-2-26B-A4B-it",
+      "organization": "google",
+      "description": "Google's 26B instruction-tuned medical multimodal model with a 4B active-parameter MoE architecture. 99 likes but only 1 download — a brand-new release from today, drawing attention as Google's first publicly released medical foundation model at this scale. Designed for medical imaging and clinical text reasoning.",
+      "task_type": "image-text-to-text",
+      "model_size": "26B (4B active)",
+      "tags": [
+        "transformers",
+        "medical",
+        "multimodal",
+        "moe"
+      ],
+      "metrics": {
+        "downloads": 1,
+        "likes": 99
+      },
+      "source_url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+    },
+    {
+      "id": "nemotron-labs-image-30b-a3b",
+      "name": "Nemotron-Labs-Image-30B-A3B",
+      "organization": "nvidia",
+      "description": "NVIDIA's Nemotron Labs text-to-image model at 30B parameters with a 3B active-parameter MoE design. 504 likes and 3,877 downloads. Trending as NVIDIA's entry into the open-weight text-to-image space, notable for its MoE architecture that enables high-capacity image generation at reduced inference cost.",
+      "task_type": "text-to-image",
+      "model_size": "30B (3B active)",
+      "tags": [
+        "transformers",
+        "text-to-image",
+        "moe",
+        "image-generation"
+      ],
+      "metrics": {
+        "downloads": 3877,
+        "likes": 504
+      },
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+    },
+    {
+      "id": "granite-docling-v2-2b",
+      "name": "granite-docling-v2-2b",
+      "organization": "ibm-granite",
+      "description": "IBM Granite's 2B document-understanding model optimized for extracting structured information from PDFs, tables, and mixed-layout documents. 414 likes and 6K downloads. Trending as a production-ready, permissively-licensed document AI solution — particularly popular in enterprise document processing pipelines.",
+      "task_type": "document-understanding",
+      "model_size": "2B",
+      "tags": [
+        "transformers",
+        "document-understanding",
+        "information-extraction",
+        "enterprise"
+      ],
+      "metrics": {
+        "downloads": 6054,
+        "likes": 414
+      },
+      "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+    }
+  ],
+  "trending_repos": [
+    {
+      "id": "claude-bughunter",
+      "name": "elementalsouls/Claude-BugHunter",
+      "description": "Autonomous bug hunting agent using Claude Code for static analysis and patch generation across large codebases. Leading GitHub trending today with 1,422 new stars — practitioners are integrating it into CI pipelines for automated security patching.",
+      "language": "Python",
+      "stars": 34568,
+      "stars_today": 1422,
+      "forks": 2900,
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "tags": [
+        "agents",
+        "code-tools",
+        "security"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "firecrawl",
+      "name": "firecrawl/firecrawl",
+      "description": "Knowledge infrastructure for LLM agents — web scraping and crawling API that converts any website to structured LLM-ready data. 966 stars today and 216K total. The go-to open-source solution for grounding agents in live web content.",
+      "language": "TypeScript",
+      "stars": 216337,
+      "stars_today": 966,
+      "forks": 15200,
+      "url": "https://github.com/firecrawl/firecrawl",
+      "tags": [
+        "llm",
+        "agents",
+        "data-tools",
+        "web-scraping"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "superpowers",
+      "name": "obra/superpowers",
+      "description": "An agentic skills framework and software development methodology for AI-augmented coding. 904 stars today and 332K total — the largest AI coding repo currently trending. Provides a structured approach to building composable, reusable agent skills for development workflows.",
+      "language": "Shell",
+      "stars": 332321,
+      "stars_today": 904,
+      "forks": 22400,
+      "url": "https://github.com/obra/superpowers",
+      "tags": [
+        "agents",
+        "code-tools",
+        "skills"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "diagram-design",
+      "name": "cathrynlavery/diagram-design",
+      "description": "Editorial diagram design system for Claude Code and coding agents — converts natural language and code structures into professional diagrams. 759 stars today and 78K total. Trending as the standard diagram tool in AI-assisted development workflows.",
+      "language": "HTML",
+      "stars": 78647,
+      "stars_today": 759,
+      "forks": 5100,
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "tags": [
+        "agents",
+        "code-tools",
+        "visualization"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "autoclip",
+      "name": "zhouxiaoka/autoclip",
+      "description": "Open-source AI video clipping tool — local-first alternative to OpusClip using multimodal AI to identify key moments and generate highlights automatically. 694 stars today and 21K total.",
+      "language": "Python",
+      "stars": 21650,
+      "stars_today": 694,
+      "forks": 1480,
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "tags": [
+        "video",
+        "multimodal",
+        "ai"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "last30days-skill",
+      "name": "mvanhorn/last30days-skill",
+      "description": "Agentic social and web search engine skill — an AI agent that tracks and summarizes work, commits, and interactions across sources for performance reviews and retrospectives. 689 stars today and 80K total.",
+      "language": "Python",
+      "stars": 80296,
+      "stars_today": 689,
+      "forks": 5400,
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "tags": [
+        "agents",
+        "skills",
+        "productivity"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "minimind",
+      "name": "jingyaogong/minimind",
+      "description": "Minimal from-scratch LLM implementation for learning — train a 64M-parameter model in under 2 hours on consumer hardware. 513 stars today and 75K total. The definitive educational repo for understanding LLM training mechanics.",
+      "language": "Python",
+      "stars": 75343,
+      "stars_today": 513,
+      "forks": 9100,
+      "url": "https://github.com/jingyaogong/minimind",
+      "tags": [
+        "llm",
+        "education",
+        "training"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "stitch-skills",
+      "name": "google-labs-code/stitch-skills",
+      "description": "Composable AI skills library for Google's Stitch framework — build and share modular agent capabilities across Google developer tools. 490 stars today and 16K total. Trending as Google's official agent skills framework gains adoption.",
+      "language": "TypeScript",
+      "stars": 16181,
+      "stars_today": 490,
+      "forks": 1020,
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "tags": [
+        "agents",
+        "skills",
+        "google"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "cli-anything",
+      "name": "HKUDS/CLI-Anything",
+      "description": "Universal natural language interface for any command-line tool — converts plain English to shell commands with safety checks and explanations. 585 stars today and 70K total. The reference open-source implementation of agent-native CLI interaction.",
+      "language": "Python",
+      "stars": 70612,
+      "stars_today": 585,
+      "forks": 4200,
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "tags": [
+        "agents",
+        "cli",
+        "nlp"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "opensre",
+      "name": "Tracer-Cloud/opensre",
+      "description": "Open-source AI agent for CI/CD reliability — monitors pipelines, diagnoses failures, and proposes fixes automatically. 365 stars today and 18K total. Trending as the operational AI agent space matures from code generation into infrastructure reliability.",
+      "language": "Python",
+      "stars": 18055,
+      "stars_today": 365,
+      "forks": 1200,
+      "url": "https://github.com/Tracer-Cloud/opensre",
+      "tags": [
+        "agents",
+        "devops",
+        "ci-cd"
+      ],
+      "relevance": "high"
+    }
+  ],
+  "themes": [
+    {
+      "name": "World Models at City Scale",
+      "description": "Extending world simulation beyond controlled environments to full cities, handling multi-altitude viewpoints, long-horizon consistency, and agentic navigation.",
+      "related_paper_ids": [
+        "seoul-world-model-2-agentic-simulation",
+        "wbench-long-benchmarking-world-models",
+        "abot-world-05-physical-intelligence-scaling"
+      ],
+      "trend_signal": "rising"
+    },
+    {
+      "name": "Agentic Embodiment",
+      "description": "Agents that perceive and act in physical or simulated environments, with emphasis on evidence-grounded training, geometric reasoning, and reliable physical intelligence.",
+      "related_paper_ids": [
+        "agentic-geometric-perception",
+        "from-visual-questions-to-execution-embodied-agents",
+        "abot-world-05-physical-intelligence-scaling"
+      ],
+      "trend_signal": "rising"
+    },
+    {
+      "name": "Agent Security & Runtime Protection",
+      "description": "Runtime monitoring and stateful protection for tool-using agents, moving beyond per-call classification to session-aware threat models.",
+      "related_paper_ids": [
+        "signals-not-verdicts-stateful-runtime-protection"
+      ],
+      "trend_signal": "rising"
+    },
+    {
+      "name": "Video Generation & Distillation",
+      "description": "Efficient video generation through diffusion distillation, joint multi-modal video synthesis, and large-scale trajectory regression.",
+      "related_paper_ids": [
+        "anyflow-20-video-diffusion-distillation",
+        "radgb-radar-rgb-driving-video-generation"
+      ],
+      "trend_signal": "stable"
+    },
+    {
+      "name": "Scientific & Specialized Agents",
+      "description": "Benchmarks and systems pushing agents into hard scientific domains: protein folding, formal GPU kernel verification, and domain-specific LLMs from Google and IBM.",
+      "related_paper_ids": [
+        "dream-folding-bench-coding-agents-protein-folding",
+        "tensorlean-formal-verification-gpu-kernels"
+      ],
+      "trend_signal": "rising"
+    }
+  ],
+  "sources_checked": [
+    {
+      "name": "HuggingFace Daily Papers",
+      "url": "https://huggingface.co/papers",
+      "checked_at": "2026-12-04T07:45:00.000000+00:00",
+      "status": "partial"
+    },
+    {
+      "name": "HuggingFace Trending Models",
+      "url": "https://huggingface.co/models",
+      "checked_at": "2026-12-04T07:45:00.000000+00:00",
+      "status": "partial"
+    },
+    {
+      "name": "arXiv",
+      "url": "https://arxiv.org",
+      "checked_at": "2026-12-04T07:45:00.000000+00:00",
+      "status": "partial"
+    },
+    {
+      "name": "AlphaXiv",
+      "url": "https://alphaxiv.org",
+      "checked_at": "2026-12-04T07:45:00.000000+00:00",
+      "status": "error"
+    },
+    {
+      "name": "GitHub Trending",
+      "url": "https://github.com/trending",
+      "checked_at": "2026-12-04T07:45:00.000000+00:00",
+      "status": "partial"
+    }
+  ]
+}

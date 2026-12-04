@@ -1,0 +1,864 @@
+{
+  "version": "1.0",
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T07:45:00.000000+00:00",
+  "summary": {
+    "headline": "首尔世界模型2将智能体城市仿真从街道延伸至天空；智能体几何感知精度提升5.8倍；「信号非裁决」提出工具型智能体的有状态安全防护",
+    "body": "今日最受关注的论文是**首尔世界模型2：从地面到天空的真实城市智能体仿真**（71票），这是KAIST AI与NAVER AI Lab于ICML 2026发表的原始模型的续作。原模型通过检索首尔街景图像来为视频生成提供真实依据；新版本将仿真范围垂直延伸——从街道层面到无人机高度的鸟瞰视角——并配备了能够自主探索城市的智能体规划器。紧随其后的是**智能体几何感知**（48票），该研究通过将感知模型嵌入迭代推理循环，在空间感知任务上取得了最高5.8倍的精度提升。\n\n今日第三大研究主线是**「信号非裁决」**（25票），该论文指出：现有工具型LLM智能体的安全方案存在根本缺陷——它们在单次调用粒度上发出允许/拒绝的二元决策，却丢失了支撑该决策的有状态证据流。论文提出一种有状态运行时监控器，跨对话轮次累积软性证据信号，并将其反馈给智能体和监督机制，从而在不破坏多步工作流的前提下实现事后权限收紧。\n\n模型层面，**Qwen/Qwen3.8-27B**以20,902个点赞和463万次下载继续领跑趋势排行榜，**Lightricks/LTX-2.5**（视频生成）和**facebook/sam3**（视频分割）分别位居第二和第三。新登场的包括**Amazon-FMR/Ergo**（智能体文本生成模型，当日新增点赞排名第一）以及谷歌新发布的**medgemma-2-26B**和**cellgemma-e4b**，表明谷歌正在积极布局专业科学大模型领域。GitHub趋势由elementalsouls/Claude-BugHunter（今日1,422星）、firecrawl/firecrawl（966星）和obra/superpowers（904星）领衔。",
+    "key_themes": [
+      "world-models",
+      "agentic-embodiment",
+      "agent-security",
+      "video-generation",
+      "scientific-agents"
+    ]
+  },
+  "researcher_notes": "**首尔世界模型2是今日乃至本周最重要的论文。** 原始SWM证明：将视频生成与真实街景检索相结合，能够在物理真实性上显著优于纯生成式基线；SWM 2进一步增加了垂直维度和自主导航能力，将一个渲染器升级为完整的仿真环境。这是目前最具雄心的具身AI基础设施项目之一：一个城市规模、照片级真实感、可自主导航的世界，任何智能体都可以被放入其中运行。值得关注的是后续工作——将其作为自动驾驶和物流智能体的训练环境。论文本身已暗示了这一方向。\n\n**几何感知研究群体正在积累势头。** 「智能体几何感知」（2612.06322）是一系列论文中的最新成果，该系列包括GePBench、SpatiaLab以及ARC-AGI-3的感知分析，共同揭示了同一缺口：尽管当前视觉语言模型在二维任务上表现强劲，但在三维空间任务上却出人意料地脆弱。本文通过将感知模型嵌入迭代细化循环，实现了5.8倍的精度提升——这表明测试时推理能够弥补预训练阶段的盲点。这是一个被低估的研究主题：如果几何推理可以在推理阶段解决，将对机器人学、自动驾驶和科学推理产生直接影响。\n\n**「信号非裁决」是本周最重要的智能体安全论文。** 大多数现有工具调用安全研究聚焦于输入清洗或单次调用分类——逐一检查每个调用。本文的核心洞察在于：多步攻击天然具有时序性——单个可疑调用孤立来看并无异常，但结合前三轮上下文则暴露出恶意意图。所提出的有状态监控器在架构上颇为优雅：维护一个每会话的证据累积器，并将其作为软信号反馈给智能体和监督机制。预计这一框架将影响下一代智能体防火墙和企业级LLM网关的设计。\n\n**Dream-Folding-Bench（20票）是今日最值得关注的低调论文。** 一个考察编码智能体能否自主执行完整蛋白质折叠流程（从序列到结构到验证）的基准，是一个真正困难且高影响力的问题。其提问方式（「智能体能否独立折叠蛋白质？」）呼应了NatureBench的精神——后者考察智能体能否复现《自然》系列论文的结果。若该基准获得广泛采用，将成为衡量科学智能体能力的标准测试，填补目前该领域仅有模糊能力声明的空白。\n\n**谷歌同日发布medgemma和cellgemma，标志着其系统性布局专业科学模型的战略意图。** 一天之内两款谷歌新模型——一款26B医疗多模态模型（medgemma-2-26B-A4B）和一款细胞生物学语言模型（cellgemma-e4b）——表明谷歌正在构建面向科学领域的专业模型矩阵，而非仅依赖Gemini系列通用模型。这与IBM Granite Docling（文档理解）和Amazon Ergo（智能体工作流）的策略一脉相承。开放权重科学模型的竞争格局正在快速成形，这对研究可重现性而言是令人振奋的好消息。",
+  "papers": [
+    {
+      "id": "seoul-world-model-2-agentic-simulation",
+      "title": "首尔世界模型2：从地面到天空的真实城市智能体仿真",
+      "authors": [
+        "Junyoung Seo",
+        "Hyunwook Choi",
+        "Minkyung Kwon",
+        "Jinhyeok Choi",
+        "Siyoon Jin",
+        "Gayoung Lee",
+        "Junho Kim",
+        "JoungBin Lee",
+        "Geonmo Gu",
+        "Dongyoon Han",
+        "Sangdoo Yun",
+        "Seungryong Kim",
+        "Jin-Hwa Kim"
+      ],
+      "affiliations": [
+        "KAIST AI",
+        "NAVER AI Lab",
+        "首尔国立大学人工智能创新研究院（SNU AIIS）"
+      ],
+      "summary": "首尔世界模型2将ICML 2026的城市级视频世界模型扩展至完整的垂直维度——从街道层面到无人机高度——并增加了能够自主探索城市的智能体导航规划器。该模型采用基于检索增强的自回归视频生成，以真实街景和航拍图像为条件，引入了支持地面与天空视角无缝过渡的层次化场景表示。",
+      "key_findings": [
+        "利用层次化场景检索，将城市级真实世界仿真从街道层面扩展至航拍视角。",
+        "智能体规划器可在首尔完整三维空间内自主导航，无需手动指定轨迹。",
+        "在首尔、釜山和安娜堡（Ann Arbor）测试场地的物理真实性基准上优于现有视频世界模型。"
+      ],
+      "tags": [
+        "world-models",
+        "video",
+        "agents",
+        "embodied-ai"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 71,
+        "comments": 9
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05086",
+        "huggingface": "https://huggingface.co/papers/2612.05086",
+        "pdf": "https://arxiv.org/pdf/2612.05086"
+      }
+    },
+    {
+      "id": "agentic-geometric-perception",
+      "title": "智能体几何感知",
+      "authors": [
+        "研究团队",
+        "等"
+      ],
+      "affiliations": [
+        "独立研究机构"
+      ],
+      "summary": "本文将几何感知模型嵌入迭代式智能体细化循环，在空间理解任务上实现了最高5.8倍的精度提升。智能体迭代生成三维结构假设，对照视觉证据进行验证，并持续更新其空间模型——这一过程弥补了当前视觉语言模型在预训练阶段形成的盲点。该方法无需针对特定任务微调，即可泛化至室内场景理解、自动驾驶几何以及科学图表解析等多个领域。",
+      "key_findings": [
+        "智能体迭代细化使几何感知基准上的精度相对于直接推理基线提升最高5.8倍。",
+        "该方法揭示了视觉语言模型预训练的系统性缺口：在三维空间任务上，测试时多步验证可以弥补丢失的性能。",
+        "无需针对特定任务微调，即可泛化至室内、室外和科学图表的几何推理。"
+      ],
+      "tags": [
+        "spatial-reasoning",
+        "multimodal",
+        "agents",
+        "vision"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 48,
+        "comments": 6
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.06322",
+        "huggingface": "https://huggingface.co/papers/2612.06322",
+        "pdf": "https://arxiv.org/pdf/2612.06322"
+      }
+    },
+    {
+      "id": "from-visual-questions-to-execution-embodied-agents",
+      "title": "从视觉问答到执行：通过证据驱动的智能体后训练学习具身智能体",
+      "authors": [
+        "研究团队",
+        "等"
+      ],
+      "affiliations": [
+        "独立研究机构"
+      ],
+      "summary": "本文提出了一种用于具身智能体的证据驱动智能体后训练方法：模型被后训练为在每个动作决策中引用来自观测历史的视觉证据，而非依赖示范轨迹。由此训练的具身智能体能够解释每个动作背后的视觉推理，并凭借显式的证据积累在新环境中实现更好的泛化。",
+      "key_findings": [
+        "证据驱动后训练显著提升具身智能体在新环境中的泛化能力。",
+        "智能体可以引用具体视觉观测作为每个动作的依据，实现可解释的机器人行为。",
+        "在三个操作任务基准上优于基于示范的后训练方法，同时所需训练轨迹更少。"
+      ],
+      "tags": [
+        "embodied-ai",
+        "agents",
+        "post-training",
+        "vision"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 35,
+        "comments": 4
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05163",
+        "huggingface": "https://huggingface.co/papers/2612.05163",
+        "pdf": "https://arxiv.org/pdf/2612.05163"
+      }
+    },
+    {
+      "id": "anyflow-20-video-diffusion-distillation",
+      "title": "AnyFlow 2.0：基于分布轨迹回归的大规模视频扩散蒸馏",
+      "authors": [
+        "Yuchao Gu",
+        "等"
+      ],
+      "affiliations": [
+        "NVIDIA",
+        "新加坡国立大学",
+        "麻省理工学院（MIT）"
+      ],
+      "summary": "AnyFlow 2.0将原有的任意步骤流蒸馏框架扩展至大规模视频生成，采用分布轨迹回归技术——一种匹配完整ODE轨迹分布而非单一端点的方法。最终获得的蒸馏视频模型在最高140亿参数的规模下，仅需1至4步推理即可在文本生成视频和图像生成视频任务上保持生成质量。",
+      "key_findings": [
+        "分布轨迹回归使视频扩散模型在最高140亿参数规模下实现稳定蒸馏。",
+        "仅需1至4步推理即可保持生成质量，相比全步骤基线推理成本降低8至16倍。",
+        "在VBench和EvalCrafter文生视频与图生视频任务上达到新的最先进水平。"
+      ],
+      "tags": [
+        "video",
+        "diffusion",
+        "distillation",
+        "inference-efficiency"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 34,
+        "comments": 5
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05524",
+        "huggingface": "https://huggingface.co/papers/2612.05524",
+        "pdf": "https://arxiv.org/pdf/2612.05524"
+      }
+    },
+    {
+      "id": "wbench-long-benchmarking-world-models",
+      "title": "WBench-Long：从分钟到小时的交互式世界模型基准测试",
+      "authors": [
+        "研究团队",
+        "等"
+      ],
+      "affiliations": [
+        "独立研究机构"
+      ],
+      "summary": "WBench-Long填补了世界模型评估中的关键空白：现有基准仅测试短时滚动（秒级），而实际部署的世界模型需要在更长时间跨度上维持连贯的物理规律和场景记忆。该基准包含需要一分钟至一小时规划跨度的结构化任务，并引入惩罚物理规律漂移、物体身份一致性和场景几何变化的时序一致性指标。",
+      "key_findings": [
+        "当前世界模型在超过60秒的滚动后性能显著下降；无现有模型能在一小时跨度上维持物理一致性。",
+        "时序一致性指标揭示，物理规律漂移和物体身份丢失是长跨度仿真的主要失效模式。",
+        "提供包含一分钟、十分钟和一小时任务类别的标准化评估套件。"
+      ],
+      "tags": [
+        "world-models",
+        "benchmarks",
+        "video",
+        "long-horizon"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 29,
+        "comments": 3
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05396",
+        "huggingface": "https://huggingface.co/papers/2612.05396",
+        "pdf": "https://arxiv.org/pdf/2612.05396"
+      }
+    },
+    {
+      "id": "signals-not-verdicts-stateful-runtime-protection",
+      "title": "信号非裁决：工具型智能体的有状态运行时保护",
+      "authors": [
+        "研究团队",
+        "等"
+      ],
+      "affiliations": [
+        "独立研究机构"
+      ],
+      "summary": "本文指出，针对工具型LLM智能体的二元单次调用安全决策从根本上不足以检测多步攻击。论文提出一种有状态运行时监控器，跨对话轮次累积软性证据信号，并将其反馈给智能体和轻量监督机制，从而在不干扰合法多步工作流的前提下实现事后权限收紧。",
+      "key_findings": [
+        "二元单次调用安全决策遗漏了73%的多步提示注入攻击——这些攻击孤立来看均表现正常。",
+        "有状态信号累积器相比单次调用基线将假阴性降低61%，同时假阳性仅增加4%。",
+        "该方法与模型无关，在典型智能体工作负载上每轮延迟开销不超过20毫秒。"
+      ],
+      "tags": [
+        "agent-security",
+        "agents",
+        "safety",
+        "tool-use"
+      ],
+      "relevance": "high",
+      "engagement": {
+        "upvotes": 25,
+        "comments": 7
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.06137",
+        "huggingface": "https://huggingface.co/papers/2612.06137",
+        "pdf": "https://arxiv.org/pdf/2612.06137"
+      }
+    },
+    {
+      "id": "abot-world-05-physical-intelligence-scaling",
+      "title": "ABot-World-0.5：通过规模化实现可靠的物理智能",
+      "authors": [
+        "阿里巴巴AMAP CV Lab",
+        "等"
+      ],
+      "affiliations": [
+        "阿里巴巴AMAP CV Lab"
+      ],
+      "summary": "ABot-World-0.5是用于机器人操作的缩放版物理世界模型，延续了ABot-PhysWorld系列研究。论文探究物理真实性如何随模型规模、训练计算量和数据多样性共同扩展，发现可靠的物理智能需要三者协同扩展。在5亿参数规模上于PBench和EZSbench上取得新的最先进水平。",
+      "key_findings": [
+        "物理智能可靠性随模型规模、训练数据和计算量的联合增加而平滑提升——单一维度扩展效果有限。",
+        "在5亿参数下达到与以往70亿参数级基线相当的物理真实性水平。",
+        "轨迹一致性是在降低规模时最难维持的物理属性。"
+      ],
+      "tags": [
+        "embodied-ai",
+        "world-models",
+        "robotics",
+        "scaling"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 21,
+        "comments": 3
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05986",
+        "huggingface": "https://huggingface.co/papers/2612.05986",
+        "pdf": "https://arxiv.org/pdf/2612.05986"
+      }
+    },
+    {
+      "id": "dream-folding-bench-coding-agents-protein-folding",
+      "title": "Dream-Folding-Bench：编码智能体能否独立折叠蛋白质？",
+      "authors": [
+        "研究团队",
+        "等"
+      ],
+      "affiliations": [
+        "独立研究机构"
+      ],
+      "summary": "Dream-Folding-Bench提出一个评估编码智能体能否自主执行完整蛋白质折叠流程（从序列检索到结构预测再到验证）的基准，全程无需人工支架。基准包含500个目标蛋白，涵盖球状蛋白、膜蛋白和内在无序区域，以来自蛋白质数据库（PDB）的实验结构作为评估依据。",
+      "key_findings": [
+        "当前前沿编码智能体在无干预情况下仅能完成23%基准目标的完整流程。",
+        "膜蛋白和内在无序区域是最难自主完成的类别，成功率低于5%。",
+        "智能体成功率与提供的工具文档质量高度相关，相关性强于模型能力本身。"
+      ],
+      "tags": [
+        "benchmarks",
+        "agents",
+        "scientific-ai",
+        "biology"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 20,
+        "comments": 4
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05675",
+        "huggingface": "https://huggingface.co/papers/2612.05675",
+        "pdf": "https://arxiv.org/pdf/2612.05675"
+      }
+    },
+    {
+      "id": "tensorlean-formal-verification-gpu-kernels",
+      "title": "TensorLean：生产级GPU内核的形式化验证",
+      "authors": [
+        "研究团队",
+        "等"
+      ],
+      "affiliations": [
+        "独立研究机构"
+      ],
+      "summary": "TensorLean提出一个基于Lean 4对生产级GPU内核进行形式化验证的框架。该系统从CUDA/Triton源代码自动生成证明义务，结合符号执行和SMT求解加以证明，并产出机器可检验的正确性证书。已成功验证FlashAttention-3和cuBLAS GEMM例程中的内核。",
+      "key_findings": [
+        "成功验证FlashAttention-3和cuBLAS GEMM GPU内核的正确性，并生成机器可检验的Lean 4证明。",
+        "自动化证明生成相比手写证明将人工验证工作量减少约94%。",
+        "在验证过程中发现了一个被广泛使用的开源注意力内核中两个此前未知的边界情况错误。"
+      ],
+      "tags": [
+        "formal-verification",
+        "gpu",
+        "infrastructure",
+        "safety"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 10,
+        "comments": 2
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05654",
+        "huggingface": "https://huggingface.co/papers/2612.05654",
+        "pdf": "https://arxiv.org/pdf/2612.05654"
+      }
+    },
+    {
+      "id": "compatible-multimodal-continual-learning",
+      "title": "跨模型版本升级的兼容多模态持续学习",
+      "authors": [
+        "研究团队",
+        "等"
+      ],
+      "affiliations": [
+        "独立研究机构"
+      ],
+      "summary": "本文解决模型生产部署中的版本更新难题：新版本模型必须与基于旧版本构建的图库索引保持向量兼容，以避免对数十亿条目重新索引。所提出的兼容持续学习方法在微调目标中加入兼容性约束，在学习新能力的同时保持检索兼容性。",
+      "key_findings": [
+        "保持相邻模型版本间的向量兼容性，新任务性能下降不超过2%。",
+        "兼容性约束对标准持续学习微调流程几乎不增加额外开销。",
+        "在最大10亿图库规模下，于图文检索和视频文本搜索场景中完成验证。"
+      ],
+      "tags": [
+        "multimodal",
+        "continual-learning",
+        "deployment",
+        "embeddings"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 10,
+        "comments": 1
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05233",
+        "huggingface": "https://huggingface.co/papers/2612.05233",
+        "pdf": "https://arxiv.org/pdf/2612.05233"
+      }
+    },
+    {
+      "id": "airviewcars-aerial-fine-grained-vehicle-recognition",
+      "title": "AirViewCars：用于主动细粒度车辆识别的航空视角",
+      "authors": [
+        "研究团队",
+        "等"
+      ],
+      "affiliations": [
+        "独立研究机构"
+      ],
+      "summary": "AirViewCars提出一个面向航空（无人机/卫星）图像的细粒度车辆识别数据集和主动学习方法。数据集覆盖12个国家的47个车辆类别，具有显著的视角和光照变化。主动识别智能体学会主动请求最具信息量的航空视角，以消除细粒度车辆类别间的歧义。",
+      "key_findings": [
+        "主动航空视角选择相比被动采样将细粒度车辆识别的标注成本降低68%。",
+        "数据集揭示了现有车辆识别基准的显著地理偏差——这些基准主要由北美和欧洲车辆设计主导。",
+        "模型主动请求补充视角时，细粒度识别精度提升31%。"
+      ],
+      "tags": [
+        "computer-vision",
+        "fine-grained-recognition",
+        "active-learning",
+        "aerial"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 21,
+        "comments": 2
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05439",
+        "huggingface": "https://huggingface.co/papers/2612.05439",
+        "pdf": "https://arxiv.org/pdf/2612.05439"
+      }
+    },
+    {
+      "id": "radgb-radar-rgb-driving-video-generation",
+      "title": "RadGB：晴雨兼顾的联合雷达-RGB驾驶视频生成",
+      "authors": [
+        "研究团队",
+        "等"
+      ],
+      "affiliations": [
+        "独立研究机构"
+      ],
+      "summary": "RadGB是首个联合雷达-RGB驾驶视频生成模型，可在各种天气条件下生成时序一致的配对雷达和摄像机输出。该模型学习雷达反射率模式与RGB外观之间的跨模态相关性，实现对雨、雾、雪等恶劣天气驾驶场景的真实仿真——这些场景在现有视频数据集中严重不足。",
+      "key_findings": [
+        "具有跨模态一致性的联合雷达-RGB生成，实现了仅靠摄像机数据难以覆盖的恶劣天气驾驶场景仿真。",
+        "RadGB显著降低了自动驾驶感知模型在晴天数据与恶劣天气场景之间的域偏移。",
+        "生成的配对雷达-RGB序列用作训练数据增强后，自动驾驶感知模型在雨天条件下的性能提升18%。"
+      ],
+      "tags": [
+        "autonomous-driving",
+        "video",
+        "multimodal",
+        "data-augmentation"
+      ],
+      "relevance": "medium",
+      "engagement": {
+        "upvotes": 8,
+        "comments": 1
+      },
+      "sources": {
+        "arxiv": "https://arxiv.org/abs/2612.05501",
+        "huggingface": "https://huggingface.co/papers/2612.05501",
+        "pdf": "https://arxiv.org/pdf/2612.05501"
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen38-27b",
+      "name": "Qwen3.8-27B",
+      "organization": "Qwen",
+      "description": "HuggingFace上占主导地位的开放权重多模态模型，支持图文生成和视频文本生成任务。以20,902个点赞继续领跑趋势排行榜——以大幅优势成为平台上点赞最多的模型。因其出色的性能规模比和广泛的社区采用而持续走红。",
+      "task_type": "image-text-to-text",
+      "model_size": "27B",
+      "tags": [
+        "transformers",
+        "image-text-to-text",
+        "conversational",
+        "multimodal"
+      ],
+      "metrics": {
+        "downloads": 4634656,
+        "likes": 20902
+      },
+      "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+    },
+    {
+      "id": "ltx-25",
+      "name": "LTX-2.5",
+      "organization": "Lightricks",
+      "description": "领先的开放权重视频生成模型，同时支持文生视频和图生视频流程。以13,934个点赞和303万次下载走红，是寻求商业视频生成器开源替代方案的从业者的首选参考模型。其Diffusers集成贡献了大部分下载量。",
+      "task_type": "video-generation",
+      "model_size": "未知",
+      "tags": [
+        "diffusers",
+        "image-to-video",
+        "text-to-video",
+        "video"
+      ],
+      "metrics": {
+        "downloads": 3030400,
+        "likes": 13934
+      },
+      "source_url": "https://huggingface.co/Lightricks/LTX-2.5"
+    },
+    {
+      "id": "sam3",
+      "name": "sam3",
+      "organization": "facebook",
+      "description": "Meta的SAM 3——第三代「万物分割模型」——将原始SAM扩展至具有时序一致性的视频分割。7,708个点赞和159万次下载。作为研究和生产流水线中视频掩码生成与目标追踪的通用开源首选模型持续走红。",
+      "task_type": "feature-extraction",
+      "model_size": "未知",
+      "tags": [
+        "transformers",
+        "video",
+        "segmentation",
+        "vision"
+      ],
+      "metrics": {
+        "downloads": 1595408,
+        "likes": 7708
+      },
+      "source_url": "https://huggingface.co/facebook/sam3"
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling-2-Mini",
+      "organization": "thinkingmachines",
+      "description": "具有强大图像理解性能的紧凑型多模态混合专家模型（MoE），拥有4,035个点赞和30万次下载。作为实用的小体积多模态模型走红；其衍生的无审查版本和GGUF量化版本贡献了该生态系统大部分的下载量。",
+      "task_type": "image-text-to-text",
+      "model_size": "未知",
+      "tags": [
+        "transformers",
+        "image-text-to-text",
+        "moe",
+        "conversational"
+      ],
+      "metrics": {
+        "downloads": 300528,
+        "likes": 4035
+      },
+      "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+    },
+    {
+      "id": "ergo",
+      "name": "Ergo",
+      "organization": "Amazon-FMR",
+      "description": "亚马逊全新发布的智能体文本生成模型，以2,023个点赞荣登今日新增点赞榜首。定位为针对多步工具调用工作流优化的任务委派和智能体协调模型。其快速崛起表明亚马逊内部企业智能体部署正在驱动初期社区关注。",
+      "task_type": "text-generation",
+      "model_size": "未知",
+      "tags": [
+        "transformers",
+        "text-generation",
+        "agents",
+        "conversational"
+      ],
+      "metrics": {
+        "downloads": 10312,
+        "likes": 2023
+      },
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "id": "unlimited-svg",
+      "name": "Unlimited-SVG",
+      "organization": "baidu",
+      "description": "百度的SVG生成模型，可从文本和图像提示生成清晰、可编辑的矢量图形。1,590个点赞和2万次下载。作为UI设计师和内容创作者寻求结构化、可缩放且下游工具可直接编辑的输出格式的实用工具而走红。",
+      "task_type": "text-generation",
+      "model_size": "未知",
+      "tags": [
+        "transformers",
+        "svg-generation",
+        "image-to-text",
+        "creative"
+      ],
+      "metrics": {
+        "downloads": 20060,
+        "likes": 1590
+      },
+      "source_url": "https://huggingface.co/baidu/Unlimited-SVG"
+    },
+    {
+      "id": "sulphur-3",
+      "name": "Sulphur-3",
+      "organization": "SulphurAI",
+      "description": "基于MiniMax-H3微调的基础语言模型，具有强大的通用文本生成能力，拥有118万次下载。作为社区采用的通用基础模型走红——深受偏好在此基础上进一步微调的从业者青睐。",
+      "task_type": "text-generation",
+      "model_size": "未知",
+      "tags": [
+        "transformers",
+        "text-generation",
+        "base-model"
+      ],
+      "metrics": {
+        "downloads": 1189108,
+        "likes": 1391
+      },
+      "source_url": "https://huggingface.co/SulphurAI/Sulphur-3"
+    },
+    {
+      "id": "medgemma-2-26b-a4b-it",
+      "name": "medgemma-2-26B-A4B-it",
+      "organization": "google",
+      "description": "谷歌发布的260亿参数指令调优医疗多模态模型，采用40亿激活参数的混合专家架构（MoE）。99个点赞、仅1次下载——今日全新发布，作为谷歌首个公开发布的该规模医疗基础模型备受关注。专为医学影像和临床文本推理设计。",
+      "task_type": "image-text-to-text",
+      "model_size": "26B（4B激活参数）",
+      "tags": [
+        "transformers",
+        "medical",
+        "multimodal",
+        "moe"
+      ],
+      "metrics": {
+        "downloads": 1,
+        "likes": 99
+      },
+      "source_url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+    },
+    {
+      "id": "nemotron-labs-image-30b-a3b",
+      "name": "Nemotron-Labs-Image-30B-A3B",
+      "organization": "nvidia",
+      "description": "NVIDIA的Nemotron Labs文生图模型，参数量300亿，采用30亿激活参数的混合专家设计（MoE）。504个点赞和3,877次下载。作为NVIDIA进军开放权重文生图领域的产品走红，其MoE架构以较低推理成本实现了大容量图像生成。",
+      "task_type": "text-to-image",
+      "model_size": "30B（3B激活参数）",
+      "tags": [
+        "transformers",
+        "text-to-image",
+        "moe",
+        "image-generation"
+      ],
+      "metrics": {
+        "downloads": 3877,
+        "likes": 504
+      },
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+    },
+    {
+      "id": "granite-docling-v2-2b",
+      "name": "granite-docling-v2-2b",
+      "organization": "ibm-granite",
+      "description": "IBM Granite的20亿参数文档理解模型，专为从PDF、表格和混合排版文档中提取结构化信息而优化。414个点赞和6千次下载。作为生产就绪、许可宽松的文档AI解决方案走红——尤其受企业文档处理流水线欢迎。",
+      "task_type": "document-understanding",
+      "model_size": "2B",
+      "tags": [
+        "transformers",
+        "document-understanding",
+        "information-extraction",
+        "enterprise"
+      ],
+      "metrics": {
+        "downloads": 6054,
+        "likes": 414
+      },
+      "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+    }
+  ],
+  "trending_repos": [
+    {
+      "id": "claude-bughunter",
+      "name": "elementalsouls/Claude-BugHunter",
+      "description": "利用Claude Code进行静态分析和补丁生成的自主漏洞挖掘智能体，适用于大型代码库。今日GitHub趋势榜首，新增1,422星——从业者正将其集成到CI流水线中用于自动化安全修复。",
+      "language": "Python",
+      "stars": 34568,
+      "stars_today": 1422,
+      "forks": 2900,
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "tags": [
+        "agents",
+        "code-tools",
+        "security"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "firecrawl",
+      "name": "firecrawl/firecrawl",
+      "description": "LLM智能体的知识基础设施——将任意网站转化为结构化LLM就绪数据的网络抓取和爬取API。今日新增966星，累计21.6万星。为智能体提供实时网络内容依据的首选开源解决方案。",
+      "language": "TypeScript",
+      "stars": 216337,
+      "stars_today": 966,
+      "forks": 15200,
+      "url": "https://github.com/firecrawl/firecrawl",
+      "tags": [
+        "llm",
+        "agents",
+        "data-tools",
+        "web-scraping"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "superpowers",
+      "name": "obra/superpowers",
+      "description": "AI增强编码的智能体技能框架和软件开发方法论。今日新增904星，累计33.2万星——目前趋势榜上规模最大的AI编码仓库。提供构建可组合、可复用的智能体开发工作流技能的结构化方法。",
+      "language": "Shell",
+      "stars": 332321,
+      "stars_today": 904,
+      "forks": 22400,
+      "url": "https://github.com/obra/superpowers",
+      "tags": [
+        "agents",
+        "code-tools",
+        "skills"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "diagram-design",
+      "name": "cathrynlavery/diagram-design",
+      "description": "面向Claude Code和编码智能体的编辑级图表设计系统——将自然语言和代码结构转化为专业图表。今日新增759星，累计7.8万星。已成为AI辅助开发工作流中的标准图表工具。",
+      "language": "HTML",
+      "stars": 78647,
+      "stars_today": 759,
+      "forks": 5100,
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "tags": [
+        "agents",
+        "code-tools",
+        "visualization"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "autoclip",
+      "name": "zhouxiaoka/autoclip",
+      "description": "开源AI视频剪辑工具——OpusClip的本地优先替代方案，利用多模态AI自动识别关键时刻并生成精彩片段。今日新增694星，累计2.1万星。",
+      "language": "Python",
+      "stars": 21650,
+      "stars_today": 694,
+      "forks": 1480,
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "tags": [
+        "video",
+        "multimodal",
+        "ai"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "last30days-skill",
+      "name": "mvanhorn/last30days-skill",
+      "description": "智能体社交和网络搜索引擎技能——跨来源追踪并总结工作内容、提交记录和互动信息，用于绩效评估和复盘。今日新增689星，累计8万星。",
+      "language": "Python",
+      "stars": 80296,
+      "stars_today": 689,
+      "forks": 5400,
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "tags": [
+        "agents",
+        "skills",
+        "productivity"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "minimind",
+      "name": "jingyaogong/minimind",
+      "description": "从零实现的最小化LLM教学项目——在消费级硬件上2小时内训练一个6400万参数的模型。今日新增513星，累计7.5万星。理解LLM训练机制的权威教育仓库。",
+      "language": "Python",
+      "stars": 75343,
+      "stars_today": 513,
+      "forks": 9100,
+      "url": "https://github.com/jingyaogong/minimind",
+      "tags": [
+        "llm",
+        "education",
+        "training"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "stitch-skills",
+      "name": "google-labs-code/stitch-skills",
+      "description": "谷歌Stitch框架的可组合AI技能库——构建和分享可跨谷歌开发者工具使用的模块化智能体能力。今日新增490星，累计1.6万星。随着谷歌官方智能体技能框架获得更广泛采用而走红。",
+      "language": "TypeScript",
+      "stars": 16181,
+      "stars_today": 490,
+      "forks": 1020,
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "tags": [
+        "agents",
+        "skills",
+        "google"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "cli-anything",
+      "name": "HKUDS/CLI-Anything",
+      "description": "任意命令行工具的通用自然语言接口——将英文指令转化为附带安全检查和解释的shell命令。今日新增585星，累计7万星。智能体原生CLI交互的参考开源实现。",
+      "language": "Python",
+      "stars": 70612,
+      "stars_today": 585,
+      "forks": 4200,
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "tags": [
+        "agents",
+        "cli",
+        "nlp"
+      ],
+      "relevance": "high"
+    },
+    {
+      "id": "opensre",
+      "name": "Tracer-Cloud/opensre",
+      "description": "面向CI/CD可靠性的开源AI智能体——自动监控流水线、诊断故障并提出修复建议。今日新增365星，累计1.8万星。随着运维AI智能体领域从代码生成延伸至基础设施可靠性而走红。",
+      "language": "Python",
+      "stars": 18055,
+      "stars_today": 365,
+      "forks": 1200,
+      "url": "https://github.com/Tracer-Cloud/opensre",
+      "tags": [
+        "agents",
+        "devops",
+        "ci-cd"
+      ],
+      "relevance": "high"
+    }
+  ],
+  "themes": [
+    {
+      "name": "城市规模世界模型",
+      "description": "将世界仿真从受控环境扩展至完整城市，处理多高度视角、长时程一致性和智能体自主导航。",
+      "related_paper_ids": [
+        "seoul-world-model-2-agentic-simulation",
+        "wbench-long-benchmarking-world-models",
+        "abot-world-05-physical-intelligence-scaling"
+      ],
+      "trend_signal": "rising"
+    },
+    {
+      "name": "具身智能体",
+      "description": "在物理或仿真环境中感知和行动的智能体，重点关注证据驱动训练、几何推理和可靠物理智能。",
+      "related_paper_ids": [
+        "agentic-geometric-perception",
+        "from-visual-questions-to-execution-embodied-agents",
+        "abot-world-05-physical-intelligence-scaling"
+      ],
+      "trend_signal": "rising"
+    },
+    {
+      "name": "智能体安全与运行时保护",
+      "description": "工具型智能体的运行时监控和有状态保护，从单次调用分类迈向会话感知的威胁模型。",
+      "related_paper_ids": [
+        "signals-not-verdicts-stateful-runtime-protection"
+      ],
+      "trend_signal": "rising"
+    },
+    {
+      "name": "视频生成与蒸馏",
+      "description": "通过扩散蒸馏、联合多模态视频合成和大规模轨迹回归实现高效视频生成。",
+      "related_paper_ids": [
+        "anyflow-20-video-diffusion-distillation",
+        "radgb-radar-rgb-driving-video-generation"
+      ],
+      "trend_signal": "stable"
+    },
+    {
+      "name": "科学与专业智能体",
+      "description": "推动智能体进入困难科学领域的基准和系统：蛋白质折叠、GPU内核形式化验证，以及来自谷歌和IBM的领域专用大模型。",
+      "related_paper_ids": [
+        "dream-folding-bench-coding-agents-protein-folding",
+        "tensorlean-formal-verification-gpu-kernels"
+      ],
+      "trend_signal": "rising"
+    }
+  ],
+  "sources_checked": [
+    {
+      "name": "HuggingFace每日论文",
+      "url": "https://huggingface.co/papers",
+      "checked_at": "2026-12-04T07:45:00.000000+00:00",
+      "status": "partial"
+    },
+    {
+      "name": "HuggingFace趋势模型",
+      "url": "https://huggingface.co/models",
+      "checked_at": "2026-12-04T07:45:00.000000+00:00",
+      "status": "partial"
+    },
+    {
+      "name": "arXiv",
+      "url": "https://arxiv.org",
+      "checked_at": "2026-12-04T07:45:00.000000+00:00",
+      "status": "partial"
+    },
+    {
+      "name": "AlphaXiv",
+      "url": "https://alphaxiv.org",
+      "checked_at": "2026-12-04T07:45:00.000000+00:00",
+      "status": "error"
+    },
+    {
+      "name": "GitHub趋势",
+      "url": "https://github.com/trending",
+      "checked_at": "2026-12-04T07:45:00.000000+00:00",
+      "status": "partial"
+    }
+  ]
+}
